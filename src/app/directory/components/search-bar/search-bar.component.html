@@ -1,0 +1,21 @@
+<mat-card class="search-card">
+  <mat-card-content>
+    <form [formGroup]="searchForm" class="search-form">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search employees</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput formControlName="query" placeholder="Name, department, title, or location...">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="department-field">
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="department">
+          <mat-option value="all">All Departments</mat-option>
+          <mat-option *ngFor="let dept of departments" [value]="dept">
+            {{ dept }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+</mat-card>

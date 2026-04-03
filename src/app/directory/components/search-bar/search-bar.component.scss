@@ -1,0 +1,22 @@
+.search-card {
+  margin-bottom: 24px;
+}
+
+.search-form {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.search-field {
+  flex: 2;
+}
+
+.department-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.mat-form-field {
+  width: 100%;
+}

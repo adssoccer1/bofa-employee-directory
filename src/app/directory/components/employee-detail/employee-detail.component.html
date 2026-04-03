@@ -1,0 +1,80 @@
+<div class="detail-container">
+  <div *ngIf="isLoading" class="loading-text">Loading profile...</div>
+
+  <div *ngIf="!isLoading && employee">
+    <div class="profile-header">
+      <div class="avatar-large">{{ getInitials() }}</div>
+      <div class="profile-info">
+        <h2>{{ employee.firstName }} {{ employee.lastName }}</h2>
+        <p class="title">{{ employee.title }}</p>
+        <mat-chip-list>
+          <mat-chip color="primary" selected>{{ employee.department }}</mat-chip>
+        </mat-chip-list>
+      </div>
+    </div>
+
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Contact Information</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="detail-row">
+          <mat-icon>email</mat-icon>
+          <div>
+            <span class="label">Email</span>
+            <span class="value">{{ employee.email }}</span>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="detail-row">
+          <mat-icon>phone</mat-icon>
+          <div>
+            <span class="label">Phone</span>
+            <span class="value">{{ employee.phone }}</span>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="detail-row">
+          <mat-icon>location_on</mat-icon>
+          <div>
+            <span class="label">Office</span>
+            <span class="value">{{ employee.location }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Organization</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="detail-row">
+          <mat-icon>supervisor_account</mat-icon>
+          <div>
+            <span class="label">Reports To</span>
+            <span class="value">{{ employee.manager }}</span>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="detail-row">
+          <mat-icon>calendar_today</mat-icon>
+          <div>
+            <span class="label">Start Date</span>
+            <span class="value">{{ employee.startDate | date:'mediumDate' }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <button mat-raised-button color="primary" routerLink="/directory">
+      <mat-icon>arrow_back</mat-icon> Back to Directory
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !employee" class="not-found">
+    <mat-icon>person_off</mat-icon>
+    <p>Employee not found.</p>
+    <button mat-raised-button color="primary" routerLink="/directory">Back to Directory</button>
+  </div>
+</div>

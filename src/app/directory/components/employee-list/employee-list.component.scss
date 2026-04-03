@@ -1,0 +1,41 @@
+.employee-list-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.employees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.loading-text {
+  text-align: center;
+  padding: 48px;
+  color: #999;
+}
+
+.no-results {
+  text-align: center;
+  padding: 48px;
+  color: #999;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.result-count {
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+  margin-top: 16px;
+}

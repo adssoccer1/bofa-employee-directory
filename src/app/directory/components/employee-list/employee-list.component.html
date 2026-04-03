@@ -1,0 +1,27 @@
+<div class="employee-list-container">
+  <h2>Employee Directory</h2>
+  <p class="subtitle">Find colleagues across Bank of America</p>
+
+  <app-search-bar
+    (searchChanged)="onSearchChanged($event)"
+    (departmentChanged)="onDepartmentChanged($event)">
+  </app-search-bar>
+
+  <div *ngIf="isLoading" class="loading-text">Loading employees...</div>
+
+  <div class="employees-grid" *ngIf="!isLoading">
+    <app-employee-card
+      *ngFor="let employee of filteredEmployees"
+      [employee]="employee">
+    </app-employee-card>
+  </div>
+
+  <div *ngIf="!isLoading && filteredEmployees.length === 0" class="no-results">
+    <mat-icon>person_search</mat-icon>
+    <p>No employees found matching your criteria.</p>
+  </div>
+
+  <p class="result-count" *ngIf="!isLoading && filteredEmployees.length > 0">
+    Showing {{ filteredEmployees.length }} of {{ employees.length }} employees
+  </p>
+</div>
